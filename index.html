@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bloom | estudos e rotina</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <a class="logo" href="#inicio">bloom</a>
+            <nav>
+                <button class="nav-btn active" data-page="inicio">⌂ <span>Início</span></button>
+                <button class="nav-btn" data-page="tarefas">☷ <span>Tarefas</span></button>
+                <button class="nav-btn" data-page="habitos">♡ <span>Hábitos</span></button>
+                <button class="nav-btn" data-page="notas">✎ <span>Notas</span></button>
+            </nav>
+        </aside>
+
+        <main class="main">
+            <header class="header">
+                <div>
+                    <p class="eyebrow">SEU ESPAÇO DE CRESCIMENTO</p>
+                    <h1>OLÁ, ESTUDANTE!</h1>
+                    <p class="muted">um passo de cada vez ♡</p>
+                </div>
+                <span class="date" id="date"></span>
+            </header>
+
+            <section class="summary">
+                <h2>resumo do dia</h2>
+                <div class="stats">
+                    <div><b id="task-stat">0/0</b><small>tarefas concluídas</small></div>
+                    <div><b id="focus-stat">0</b><small>sessões de foco</small></div>
+                </div>
+            </section>
+
+            <section class="page active" id="inicio">
+                <div class="dashboard">
+                    <article class="card task-card">
+                        <div class="heading"><div><p class="eyebrow">ORGANIZE SEU DIA</p><h2>tarefas de hoje</h2></div>
+                            <button class="text-btn" data-page="tarefas">ver todas ↗</button></div>
+                        <form class="quick-form" id="quick-form">
+                            <input id="quick-task" placeholder="Adicionar uma tarefa..." maxlength="100" required>
+                            <button aria-label="Adicionar tarefa">＋</button>
+                        </form>
+                        <div class="list" id="today-tasks"></div>
+                    </article>
+
+                    <article class="card pomodoro">
+                        <div class="heading"><div><p class="eyebrow">MOMENTO DE CONCENTRAÇÃO</p><h2>comece agora!</h2></div><span class="flower">✦</span></div>
+                        <div class="timer-circle"><strong id="timer">25:00</strong><small>minutos para você</small></div>
+                        <div class="timer-controls"><button class="primary" id="timer-start">▶ iniciar</button><button class="round" id="timer-reset">↻</button></div>
+                        <p class="sessions"><b id="sessions">0</b> sessões concluídas</p>
+                    </article>
+
+                    <article class="card">
+                        <div class="heading"><div><p class="eyebrow">PEQUENOS PASSOS</p><h2>hábitos de hoje</h2></div>
+                            <button class="text-btn" data-page="habitos">organizar ↗</button></div>
+                        <div class="list" id="today-habits"></div>
+                    </article>
+                    <article class="card quote"><span>“</span><p>Você não precisa fazer tudo hoje. Só precisa começar.</p></article>
+                </div>
+            </section>
+
+            <section class="page" id="tarefas">
+                <article class="card full">
+                    <div class="heading"><div><p class="eyebrow">PLANEJE COM LEVEZA</p><h2>minhas tarefas</h2></div></div>
+                    <form class="quick-form" id="task-form"><input id="task-input" placeholder="O que você precisa fazer?" maxlength="100" required><button>＋</button></form>
+                    <div class="list" id="all-tasks"></div>
+                </article>
+            </section>
+
+            <section class="page" id="habitos">
+                <article class="card full">
+                    <div class="heading"><div><p class="eyebrow">CUIDE DE VOCÊ</p><h2>meus hábitos</h2></div></div>
+                    <form class="quick-form" id="habit-form"><input id="habit-input" placeholder="Ex.: beber água, ler..." maxlength="70" required><button>＋</button></form>
+                    <div class="list" id="all-habits"></div>
+                </article>
+            </section>
+
+            <section class="page" id="notas">
+                <article class="card full">
+                    <div class="heading"><div><p class="eyebrow">IDEIAS QUE MERECEM ESPAÇO</p><h2>minhas anotações</h2></div></div>
+                    <form class="note-form" id="note-form"><input id="note-title" placeholder="Título da nota" maxlength="70" required><textarea id="note-text" rows="4" placeholder="Escreva sua anotação..." maxlength="1500"></textarea><button class="primary">＋ guardar nota</button></form>
+                    <div class="notes" id="notes-list"></div>
+                </article>
+            </section>
+            <footer class="footer">feito com carinho para sua rotina florescer ✿</footer>
+        </main>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script src="script.js"></script>
+</body>
+</html>
